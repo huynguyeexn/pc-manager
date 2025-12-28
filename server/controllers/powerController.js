@@ -66,8 +66,8 @@ exports.shutdownPC = (req, res) => {
   if (!pc) return res.status(404).send("PC not found");
 
   let command = `net rpc shutdown -I ${pc.ip}`;
-  if (pc.username && pc.password) {
-    command += ` -U ${pc.username}%${pc.password}`;
+  if (pc.username) {
+    command += ` -U ${pc.username}%${pc.password || ""}`;
   }
 
   const clientIp = req.ip || req.connection.remoteAddress;
