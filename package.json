@@ -1,0 +1,23 @@
+{
+  "name": "pc-manager-root",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "setup": "npm i && node setup.js",
+    "dev": "node index.js",
+    "start": "npm run server:start",
+    "server:start": "npm start --prefix server",
+    "server:lint": "npm run lint --prefix server",
+    "server:format": "npm run format --prefix server",
+    "client:dev": "npm run dev --prefix client-vue",
+    "client:build": "npm run build --prefix client-vue",
+    "client:format": "prettier --write client-vue/src/"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "prettier": "^3.0.0"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3"
+  }
+}
